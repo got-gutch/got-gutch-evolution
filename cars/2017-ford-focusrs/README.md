@@ -102,6 +102,17 @@ The 2017 Ford Focus RS has undergone a major engine replacement. After waiting f
 
 ---
 
+### NGK Iridium IX Spark Plugs Installation
+
+| Field       | Value                                                |
+|-------------|------------------------------------------------------|
+| Part        | NGK LTR7IX-11 6510 Iridium IX Spark Plugs           |
+| Date        | July 25, 2026                                        |
+
+**Notes:** Installed NGK LTR7IX-11 6510 Iridium IX spark plugs in the Focus RS.
+
+---
+
 ## Future Documentation
 
 This directory will contain documentation, ROMs, logs, and other artifacts related to the 2017 Ford Focus RS as it continues its tuning and maintenance journey.
