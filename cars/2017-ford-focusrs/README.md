@@ -25,9 +25,18 @@ Brought the car to **Eli at Tuned Up LLC** on December 14, 2026 (Estimate #10816
 |-------------|------------------------------------------------------|
 | Date        | August 8, 2026                                       |
 | Symptom     | In 3rd or 4th gear at about 4,500 rpm, the engine popped and boost dropped briefly. This happened 3 times in quick succession between 4,500 and 5,500 rpm. |
-| Notes       | Behavior was observed while driving the Ford Focus RS today. The likely suspect is spark blowout from the new NGK LTR7IX-11 plugs if the gap is too wide for current boost. |
+| Notes       | Behavior was observed while driving the Ford Focus RS today. The likely suspect at the time was spark blowout from the new NGK LTR7IX-11 plugs if the gap is too wide for current boost. |
 
 **Recommended next checks:** check the plug gap on the NGK LTR7IX-11 plugs first. For tuned/high-boost EcoBoost setups, plugs are typically gapped around **0.026"–0.028"** or tighter depending on tuner spec; an out-of-box gap around **0.043" (1.1 mm)** can blow out under peak boost. After that, review datalogs for boost target vs. actual, ignition timing/knock correction, fuel pressure, and any misfire counts; then inspect coils, charge piping, and boost control hardware.
+
+> ⚠️ **Retrospective note (December 2026):** In light of the December 16, 2026 engine diagnostic findings (severe leak-down on cylinders 1, 3, and 4 with confirmed crankcase blow-by and wall scuffing), this August event is now a **strong candidate for one or more LSPI (Low-Speed Pre-Ignition) events** rather than simple spark blowout. Key indicators:
+> - The characteristic **"pop"** is consistent with the explosive uncontrolled combustion spike of an LSPI event, which can reach pressure spikes 2–5× higher than normal combustion.
+> - It happened **3 times in quick succession** at mid-RPM under load — a classic LSPI operating window (low RPM, high load, high boost).
+> - LSPI events typically shatter **ring lands** on the affected pistons. This would explain why 3 of 4 cylinders are now showing 40–58% leak-down with crankcase blow-by just ~4 months later.
+> - Cylinder 2 remaining healthy is consistent — LSPI events are often **random per-cylinder**, and cyl 2 may have simply not been in the combustion cycle at the moment of ignition.
+> - If this was LSPI, the **spark plug gap being too large** (rather than too small) may have been a contributing trigger — a larger gap raises the ignition voltage demand, increasing the chance of a misfired or delayed spark cycle that leaves unburned fuel/oil droplets in the chamber, which is one known LSPI initiation mechanism.
+> 
+> See [Engine Diagnostic Findings — December 16, 2026](#engine-diagnostic-findings--december-16-2026) for full details.
 
 ---
 
@@ -261,6 +270,26 @@ Three of four cylinders (1, 3, and 4) are experiencing severe leak-down with con
 3. **Spark plug issues (installed July 2026)** — improper gap, crushed/damaged ground strap, loose torque, or wrong heat range can trigger pre-ignition/LSPI or accelerate carbon/heat damage to rings and pistons.
 
 > **Note:** While carbon on intake valves was initially considered, the **bouncing oil cap confirms the active leak is past the pistons/rings**, not the valves.
+
+---
+
+### Alternative Analysis — If Ring Lands Are Physically Intact
+
+The cranking compression (~160 psi across all four cylinders) is a key data point. If ring lands were shattered by an LSPI event, you would typically expect noticeably lower cranking compression on the affected cylinders. The fact that all four are consistent at ~160 psi suggests the **rings are physically present and still moving** — they just can't hold a static seal without the dynamic oil film that cranking provides. This gap between good compression and terrible static leak-down points to **rings that exist but aren't sealing** rather than physically broken ring lands.
+
+If borescope confirms ring lands are intact, the leading alternative causes are:
+
+1. **Rings never properly seated (glazed walls)** — At only ~500–600 miles on the Mountune block, if break-in was too light (gentle highway cruising, never loading the engine), rings may have glazed over without fully bedding in. Glazed walls + unset rings = poor static seal, cylinder wall scuffing, and consistent-but-not-great compression. This matches all of Eli's findings.
+
+2. **Stuck / gummed rings in grooves** — Carbon buildup or oil coking can cause rings to stick in their grooves and lose radial spring tension against the wall without any physical damage to the ring land. More likely if short trips, heat-soaking, or wrong oil spec allowed combustion byproducts to accumulate.
+
+3. **Cylinder wall scoring from dry start or oil starvation** — This car already had a turbo oil feed line failure (June 2026). If there was any period of marginal lubrication — dry start after sitting, brief oil starvation — wall scoring could be the primary cause rather than a symptom. Scored walls prevent even good rings from sealing properly.
+
+4. **Ring end-gap too tight for a boosted application** — Mountune may have assembled the block with ring gaps suited for N/A tolerances. At boost operating temperatures, rings expand, butt together, lose radial pressure, and leak — with zero physical damage to ring lands or pistons.
+
+5. **Wrong oil spec during break-in** — If anything lighter than Mountune-spec 5W-50 was used during the critical first 500 miles, the thinner oil film may have prevented proper ring seating and allowed early glazing or scuffing.
+
+> **Key question for Eli's borescope follow-up:** Look specifically at the **ring land area on pistons 1, 3, and 4** for cracked or collapsed lands. If the lands are clean and intact, the diagnosis shifts toward improper ring seating, glazed/scored walls, or a Mountune assembly spec issue — and potentially a warranty claim with Mountune.
 
 ---
 
