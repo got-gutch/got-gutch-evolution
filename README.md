@@ -18,7 +18,7 @@ got-gutch-evolution/
 │   │   │   │   └── README.md   ← all modifications (2003–2026)
 │   │   │   └── repairs/        ← repair records
 │   │   └── logs/               ← important EvoScan datalogs
-│   └── 2017-ford-focusrs/      ← 2017 Ford Focus RS (Current Status: waiting on an engine from Mountune)
+│   └── 2017-ford-focusrs/      ← 2017 Ford Focus RS (Current Status: at Tuned Up LLC — Dec 2026, diagnosing cyl #1 misfire, P1450/P0456 EVAP codes, rear hub bearings, winter tires)
 └── scripts/
     ├── evoscan_parser.py       ← parse EvoScan 2.9 data log CSV files
     ├── rom_manager.py          ← list, compare and diff ROM files
